@@ -88,4 +88,5 @@ def mark_paid(order, mode_of_payment, reference=None):
 	"""Staff button on the Sales Order: the transfer arrived."""
 	if not set(frappe.get_roles()) & {"Store Manager", "Accounts Manager", "System Manager"}:
 		frappe.throw(_("You are not allowed to do this."), frappe.PermissionError)
+	frappe.db.get_value("Sales Order", order, "name", for_update=True)  # serialise: a second click waits and sees the payment
 	return orders.record_payment(order, mode_of_payment, reference)
